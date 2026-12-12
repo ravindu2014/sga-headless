@@ -42,10 +42,35 @@ The navy band lived in `DesktopNav` under the logo row. The six links now sit in
 
 **Commands:**
 - `npm run typecheck` -- expected: exit 0
-- `npx eslint src/components/layout/SiteHeader.tsx src/components/layout/MobileNav.tsx tailwind.config.ts src/app/[locale]/vehicles/[slug]/page.tsx` -- expected: exit 0
+- `npx eslint src/components/layout/SiteHeader.tsx src/components/layout/MobileNav.tsx src/components/layout/SkipLink.tsx src/components/layout/SiteShell.tsx tailwind.config.ts src/app/[locale]/vehicles/[slug]/page.tsx` -- expected: exit 0
 
 **Manual checks (if no CLI):**
 - Home in English on a desktop: one sticky white row, logo, six links, language switch, bottom border, no shadow, no navy band. The current link has a primary bottom border. Labels are not uppercased. Scrolling leaves the bar white.
 - Home in English on a phone: the same white row shows the logo, the menu button, and the language switch. The six links are not in the row.
-- Services in English: the same white header.
+- Services in English: the same white header, and the Services link has the primary bottom border.
 - Home in Sinhala: the bar stays white and a Sinhala label is not uppercased. The language switch keeps the visitor on Home.
+- Phone: open the menu. The panel starts under the bar.
+- Vehicle page: the enquiry card sticks against the bar.
+- Keyboard: focus the skip link. It is visible, and activating it shows the start of main below the bar.
+
+## Code Review
+
+### 2026-12-12
+
+**Code review complete.** 1 `decision-needed`, 2 `patch`, 0 `defer`, 9 rejected.
+
+- [x] [Review][Decision] Nothing in CI locks the white-header contract — Rejected. Choice 2: keep the story's gate (typecheck, eslint, and the manual checks already run). No build-script assertion.
+- [x] [Review][Patch] The skip link lands with the top of main under the bar [src/components/layout/SiteShell.tsx:19]
+- [x] [Review][Patch] The plan's verification list misses surfaces this diff changes [story-the-home-page-shows-the-white-header-plan.md:43]
+
+### Rejected
+
+- R1 false. At 1024px on /si the last link ends at 837px and the language switch starts at 904px. The row does not overflow.
+- R2 false. On /si the phone row's scrollWidth equals its clientWidth at 390px, 360px, and 320px.
+- R4 false. Inactive links use hover:text-primary. The intent does not ask hover to preview the current-page border.
+- R6 false. The Sinhala labels are the widest in the catalogs, and they fit at the lg breakpoint.
+- R7 low. The open menu meets the header's 1px border. A calc offset would add a second height beside spacing.header.
+- R8 low. The enquiry card meets that same 1px. The intent names spacing.header for this offset.
+- R16 low. Same 1px geometry as R7 and R8.
+- R17 false. The intent leaves link color open. The chosen colors keep the links readable on white.
+- R18 false. The skip-link z-index keeps the focused link above the bar. Reverting it hides the link.

@@ -16,7 +16,7 @@ export async function SiteShell({ children, locale, settings }: Props) {
     <div className="flex min-h-screen flex-col">
       <SkipLink locale={locale} />
       <SiteHeader />
-      <div id="main-content" className="flex-1">
+      <div id="main-content" tabIndex={-1} className="flex-1 scroll-mt-header">
         {children}
       </div>
       <SiteFooter locale={locale} settings={settings} />
