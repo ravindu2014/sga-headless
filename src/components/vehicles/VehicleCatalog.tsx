@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { VehicleSummaryDto } from "@/content";
+import { modelsForMake, resolveCatalogQuery } from "@/lib/catalogQuery";
 import type { Locale } from "@/i18n/routing";
 import {
   VehicleSummaryCard,
@@ -47,19 +48,17 @@ export function VehicleCatalog({ vehicles, locale, labels }: Props) {
     [vehicles],
   );
   const [make, setMake] = useState("");
-
-  useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("make") ?? "";
-    setMake(value && makes.includes(value) ? value : "");
-  }, [makes]);
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
   const [budget, setBudget] = useState<Budget>("");
 
-  const models = useMemo(() => {
-    const source = make ? vehicles.filter((v) => v.make === make) : vehicles;
-    return [...new Set(source.map((v) => v.model))].sort();
-  }, [vehicles, make]);
+  useEffect(() => {
+    const next = resolveCatalogQuery(window.location.search, vehicles);
+    setMake(next.make);
+    setModel(next.model);
+  }, [vehicles]);
+
+  const models = useMemo(() => modelsForMake(vehicles, make), [vehicles, make]);
   const years = useMemo(
     () =>
       [...new Set(vehicles.map((v) => v.year))].sort((a, b) => b - a),

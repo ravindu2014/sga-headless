@@ -11,6 +11,7 @@ import {
 } from "@/content";
 import { LocaleText } from "@/components/cms/LocaleText";
 import { PortableTextBody } from "@/components/cms/PortableTextBody";
+import { HomeSearchBand } from "@/components/home/HomeSearchBand";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { routing, localeStaticParams, type Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
@@ -46,7 +47,6 @@ export default async function HomePage({ params }: Props) {
   const cms = await getHomePage(contentLocale);
   const featured = await getFeaturedVehicles(contentLocale);
   const stock = await getVehicles(contentLocale);
-  const makes = [...new Set(stock.map((vehicle) => vehicle.make))].sort();
 
   const page: MarketingPageDto = cms ?? {
     heroHeadline: { value: t("defaultHero"), usedFallback: false },
@@ -60,8 +60,13 @@ export default async function HomePage({ params }: Props) {
         latin={contentLocale === "en"}
         locale={contentLocale}
         catalogueLabel={cta("browseVehicles")}
-        makes={makes}
+        stock={stock.map((vehicle) => ({
+          make: vehicle.make,
+          model: vehicle.model,
+        }))}
+        slogan={t("searchSlogan")}
         makeLabel={vehiclesCopy("filterMake")}
+        modelLabel={vehiclesCopy("filterModel")}
         allLabel={vehiclesCopy("filterAll")}
         searchLabel={t("search")}
       />
@@ -123,8 +128,10 @@ function HomePanel({
   latin,
   locale,
   catalogueLabel,
-  makes,
+  stock,
+  slogan,
   makeLabel,
+  modelLabel,
   allLabel,
   searchLabel,
 }: {
@@ -132,8 +139,10 @@ function HomePanel({
   latin: boolean;
   locale: Locale;
   catalogueLabel: string;
-  makes: string[];
+  stock: { make: string; model: string }[];
+  slogan: string;
   makeLabel: string;
+  modelLabel: string;
   allLabel: string;
   searchLabel: string;
 }) {
@@ -180,30 +189,16 @@ function HomePanel({
               </Link>
             </div>
           </div>
-          <form
-            method="get"
-            action={`/${locale}/vehicles`}
-            className="mt-4 flex flex-col gap-3 border-t border-on-primary/20 pt-4 sm:flex-row sm:items-end"
-          >
-            <label className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="text-label">{makeLabel}</span>
-              <select name="make" className="field-select w-full text-body-sm" defaultValue="">
-                <option value="">{allLabel}</option>
-                {makes.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="submit"
-              className="inline-flex min-h-tap items-center justify-center rounded-md bg-accent px-3 text-body-sm font-semibold text-on-accent hover:bg-accent-hover"
-            >
-              {searchLabel}
-            </button>
-          </form>
         </div>
+        <HomeSearchBand
+          locale={locale}
+          stock={stock}
+          slogan={slogan}
+          makeLabel={makeLabel}
+          modelLabel={modelLabel}
+          allLabel={allLabel}
+          searchLabel={searchLabel}
+        />
       </div>
     </section>
   );
