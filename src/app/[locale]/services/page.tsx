@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { hasLocale } from "next-intl";
-import { getServicesPage } from "@/content";
+import { getServicesPage, type ServiceItemDto } from "@/content";
 import { InteriorHero } from "@/components/cms/InteriorHero";
 import { LocaleText } from "@/components/cms/LocaleText";
 import { PortableTextBody } from "@/components/cms/PortableTextBody";
@@ -59,24 +60,52 @@ export default async function ServicesPage({ params }: Props) {
           <PortableTextBody value={page.body} />
         </section>
       ) : null}
-      <section className="border-t border-border">
-        <div className="mx-auto grid max-w-content gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-3 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-          {page.services.map((service) => (
-            <article
-              key={service.key}
-              className="rounded-container border border-border bg-surface p-card-padding"
-            >
-              <h2 className="text-title text-primary">
-                {service.title.value}
-              </h2>
-              <LocaleText
-                value={service.body}
-                className="mt-2 text-body text-on-surface"
-              />
-            </article>
-          ))}
-        </div>
-      </section>
+      {page.services[0] ? <ServiceLeadBand service={page.services[0]} /> : null}
+      {page.services.length > 1 ? (
+        <section className="border-t border-border">
+          <div className="mx-auto grid max-w-content gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-3 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+            {page.services.slice(1).map((service) => (
+              <article
+                key={service.key}
+                className="rounded-container border border-border bg-surface p-card-padding"
+              >
+                <h2 className="text-title text-primary">{service.title.value}</h2>
+                <LocaleText
+                  value={service.body}
+                  className="mt-2 text-body text-on-surface"
+                />
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
+  );
+}
+
+function ServiceLeadBand({ service }: { service: ServiceItemDto }) {
+  return (
+    <section className="border-t border-border">
+      <div className="mx-auto grid max-w-content items-center gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-2 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+        {service.image?.url ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-container">
+            <Image
+              src={service.image.url}
+              alt={service.image.alt ?? service.title.value}
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </div>
+        ) : null}
+        <div>
+          <h2 className="text-title text-primary">{service.title.value}</h2>
+          <LocaleText
+            value={service.body}
+            className="mt-2 max-w-prose text-body text-on-surface"
+          />
+        </div>
+      </div>
+    </section>
   );
 }

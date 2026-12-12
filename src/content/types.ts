@@ -40,6 +40,8 @@ export type ServiceItemDto = {
   key: string;
   title: LocalizedValue<string>;
   body: LocalizedValue<string>;
+  image?: ImageDto;
+  icon?: ImageDto;
 };
 
 export type ServicesPageDto = MarketingPageDto & {

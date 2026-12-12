@@ -1,5 +1,6 @@
 import "server-only";
 
+import { mapSanityImage } from "./images";
 import { mapMarketingPage } from "./marketing-page";
 import { resolveLocalizedField } from "./locale";
 import { sanityFetch } from "./sanity-fetch";
@@ -14,6 +15,8 @@ type ServiceRow = {
   key?: string;
   title?: LocalizedField<string>;
   body?: LocalizedField<string>;
+  image?: { asset?: { url?: string }; alt?: string };
+  icon?: { asset?: { url?: string }; alt?: string };
 };
 
 type ServicesPageDocument = Parameters<typeof mapMarketingPage>[0] & {
@@ -27,7 +30,9 @@ const SERVICES_PAGE_QUERY = `*[_type == "servicesPage"][0]{
   services[]{
     key,
     title,
-    body
+    body,
+    image { alt, asset->{url} },
+    icon { alt, asset->{url} }
   }
 }`;
 
@@ -48,7 +53,15 @@ export async function getServicesPage(
     const title = resolveLocalizedField(row.title, locale);
     const body = resolveLocalizedField(row.body, locale);
     if (!title || !body) continue;
-    services.push({ key: row.key, title, body });
+    const image = mapSanityImage(row.image);
+    const icon = mapSanityImage(row.icon);
+    services.push({
+      key: row.key,
+      title,
+      body,
+      ...(image ? { image } : {}),
+      ...(icon ? { icon } : {}),
+    });
   }
 
   return { ...base, services };

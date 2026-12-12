@@ -34,6 +34,32 @@ export const serviceItem = defineType({
       type: "localeText",
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: "image",
+      title: "Image",
+      type: "image",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative text",
+          type: "string",
+        }),
+      ],
+    }),
+    defineField({
+      name: "icon",
+      title: "Icon",
+      type: "image",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative text",
+          type: "string",
+        }),
+      ],
+    }),
   ],
   preview: {
     select: { title: "title.en", key: "key" },
