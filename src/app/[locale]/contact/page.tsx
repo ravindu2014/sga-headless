@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getContactPage, getSiteSettings } from "@/content";
-import { MarketingHero } from "@/components/cms/MarketingHero";
+import { InteriorHero } from "@/components/cms/InteriorHero";
 import { LocaleText } from "@/components/cms/LocaleText";
 import { PortableTextBody } from "@/components/cms/PortableTextBody";
 import { whatsAppHref } from "@/lib/format";
@@ -41,13 +41,13 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <main>
-      {page ? (
-        <MarketingHero page={page} />
-      ) : (
-        <div className="mx-auto max-w-content px-page-gutter-mobile py-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-          <h1 className="text-headline text-primary">{t("title")}</h1>
-        </div>
-      )}
+      <InteriorHero
+        locale={contentLocale}
+        title={page?.heroHeadline.value ?? t("title")}
+        usedFallback={page?.heroHeadline.usedFallback}
+        subheadline={page?.heroSubheadline}
+        image={page?.heroImage}
+      />
       {page?.body ? (
         <section className="mx-auto max-w-prose px-page-gutter-mobile pb-8 md:px-page-gutter-desktop">
           <PortableTextBody value={page.body} />
