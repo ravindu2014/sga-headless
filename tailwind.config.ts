@@ -89,6 +89,7 @@ const config: Config = {
         "section-y": "2rem",
         "card-padding": "0.75rem",
         "catalogue-gap": "1rem",
+        header: "4rem",
       },
       maxWidth: {
         content: "120rem",

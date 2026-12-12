@@ -13,11 +13,8 @@ function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <nav
-      className="hidden bg-primary lg:block"
-      aria-label={t("primary")}
-    >
-      <ul className="mx-auto flex max-w-content items-stretch gap-1 px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+    <nav className="hidden lg:block" aria-label={t("primary")}>
+      <ul className="flex items-stretch gap-1">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           return (
@@ -27,8 +24,8 @@ function DesktopNav() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "flex h-11 items-center gap-2 border-b-2 border-on-primary bg-white/15 px-3 text-body-sm font-semibold text-on-primary"
-                    : "flex h-11 items-center gap-2 border-b-2 border-transparent px-3 text-body-sm font-medium text-on-primary/90 hover:bg-white/10 hover:text-on-primary"
+                    ? "flex h-header items-center gap-2 border-b-2 border-primary px-3 text-body-sm font-semibold text-primary"
+                    : "flex h-header items-center gap-2 border-b-2 border-transparent px-3 text-body-sm font-medium text-on-surface hover:text-primary"
                 }
               >
                 <NavIcon name={item.key} />
@@ -46,8 +43,8 @@ export function SiteHeader() {
   const t = useTranslations("common");
 
   return (
-    <header className="sticky top-0 z-50 bg-surface">
-      <div className="mx-auto flex h-11 max-w-content items-center justify-between gap-4 px-page-gutter-mobile md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface shadow-none">
+      <div className="mx-auto flex h-header max-w-content items-center gap-4 px-page-gutter-mobile md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
         <Link href="/" className="shrink-0">
           <Image
             src="/brand/sga_small_logo.jpg"
@@ -58,12 +55,12 @@ export function SiteHeader() {
             priority
           />
         </Link>
-        <div className="flex items-center gap-3">
+        <DesktopNav />
+        <div className="ml-auto flex items-center gap-3">
           <LanguageSwitch />
           <MobileNav />
         </div>
       </div>
-      <DesktopNav />
     </header>
   );
 }
