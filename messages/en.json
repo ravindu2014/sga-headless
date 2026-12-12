@@ -18,7 +18,8 @@
     "contact": "Contact",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "primary": "Primary"
+    "primary": "Primary",
+    "breadcrumb": "Breadcrumb"
   },
   "cta": {
     "browseVehicles": "Browse vehicles",

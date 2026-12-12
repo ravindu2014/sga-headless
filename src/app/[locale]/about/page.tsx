@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getAboutPage } from "@/content";
-import { MarketingHero } from "@/components/cms/MarketingHero";
+import { InteriorHero } from "@/components/cms/InteriorHero";
 import { PortableTextBody } from "@/components/cms/PortableTextBody";
 import { routing, localeStaticParams, type Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
@@ -35,9 +35,9 @@ export default async function AboutPage({ params }: Props) {
 
   if (!page) {
     return (
-      <main className="mx-auto max-w-content px-page-gutter-mobile py-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-        <h1 className="text-headline text-primary">{t("about")}</h1>
-        <p className="mt-4 text-body text-on-surface-muted">
+      <main>
+        <InteriorHero locale={locale as Locale} title={t("about")} />
+        <p className="mx-auto max-w-content px-page-gutter-mobile py-section-y text-body text-on-surface-muted md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
           Content coming soon.
         </p>
       </main>
@@ -46,7 +46,13 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <main>
-      <MarketingHero page={page} />
+      <InteriorHero
+        locale={locale as Locale}
+        title={page.heroHeadline.value}
+        usedFallback={page.heroHeadline.usedFallback}
+        subheadline={page.heroSubheadline}
+        image={page.heroImage}
+      />
       {page.body ? (
         <section className="mx-auto max-w-prose px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop">
           <PortableTextBody value={page.body} />
