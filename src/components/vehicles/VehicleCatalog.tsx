@@ -90,7 +90,7 @@ export function VehicleCatalog({ vehicles, locale, labels }: Props) {
   return (
     <div>
       <div
-        className="mt-4 flex flex-col gap-3 lg:flex-row lg:flex-nowrap lg:items-end"
+        className="flex flex-col gap-3 rounded-container border border-border bg-surface p-card-padding lg:flex-row lg:flex-nowrap lg:items-end"
         role="group"
         aria-label={labels.filterMake}
       >
