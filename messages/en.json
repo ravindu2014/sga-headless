@@ -43,7 +43,8 @@
     "featuredEmpty": "No featured vehicles right now.",
     "servicesTeaser": "Our import services",
     "defaultHero": "Trusted vehicle imports, from auction to your door",
-    "defaultSub": "Browse available stock, understand our import process, and enquire on WhatsApp."
+    "defaultSub": "Browse available stock, understand our import process, and enquire on WhatsApp.",
+    "search": "Search"
   },
   "vehicles": {
     "title": "Vehicles",

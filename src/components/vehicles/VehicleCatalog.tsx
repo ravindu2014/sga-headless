@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { VehicleSummaryDto } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import {
@@ -42,15 +42,20 @@ function matchesBudget(vehicle: VehicleSummaryDto, budget: Budget): boolean {
 }
 
 export function VehicleCatalog({ vehicles, locale, labels }: Props) {
-  const [make, setMake] = useState("");
-  const [model, setModel] = useState("");
-  const [year, setYear] = useState("");
-  const [budget, setBudget] = useState<Budget>("");
-
   const makes = useMemo(
     () => [...new Set(vehicles.map((v) => v.make))].sort(),
     [vehicles],
   );
+  const [make, setMake] = useState("");
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("make") ?? "";
+    setMake(value && makes.includes(value) ? value : "");
+  }, [makes]);
+  const [model, setModel] = useState("");
+  const [year, setYear] = useState("");
+  const [budget, setBudget] = useState<Budget>("");
+
   const models = useMemo(() => {
     const source = make ? vehicles.filter((v) => v.make === make) : vehicles;
     return [...new Set(source.map((v) => v.model))].sort();
