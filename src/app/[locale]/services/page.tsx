@@ -33,7 +33,10 @@ export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const page = await getServicesPage(locale as Locale);
-  const t = await getTranslations({ locale, namespace: "nav" });
+  const [t, meta] = await Promise.all([
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "metadata" }),
+  ]);
 
   if (!page) {
     return (
@@ -74,6 +77,11 @@ export default async function ServicesPage({ params }: Props) {
         <ServiceLeadBand service={page.services[3]} reversed />
       ) : null}
       {page.services[4] ? <ServiceLeadBand service={page.services[4]} /> : null}
+      <section className="bg-surface">
+        <p className="mx-auto max-w-content px-page-gutter-mobile py-section-y text-body text-on-surface md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+          {meta("servicesDescription")}
+        </p>
+      </section>
     </main>
   );
 }

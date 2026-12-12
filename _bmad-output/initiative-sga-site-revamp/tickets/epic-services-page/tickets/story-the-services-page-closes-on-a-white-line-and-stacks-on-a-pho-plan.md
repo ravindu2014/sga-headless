@@ -1,17 +1,50 @@
 ---
-title: "The services page closes on a white line and stacks on a phone"
-ticket: 3
-status: draft
-blocked_at: "2026-12-12"
-blocked_reason: "intent gap: the closing line has no specified words or source"
+title: 'The services page closes on a white line and stacks on a phone'
+type: feature
+ticket: '3'
+created: '2026-12-12'
+status: built
+baseline_revision: '042d936ae502604d1eefaab41968d9901efbdae9'
+route: oneshot
+route_source: auto
+risk: low
+review: quick
+review_source: pinned
+lenses_ran: [quick]
+review_loop_iteration: 0
+context: []
 ---
 
-## Auto Run Result
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
-- Status: blocked
-- Blocking condition: intent gap. The story requires one closing line in a white band under the five services, and it does not say what the line says or where the words come from.
-- Evidence: the story, the services epic, and the approved scope all name a white closing line and say it is not a sixth service. None of them gives the sentence. `messages/en.json` has `servicesDescription` and `servicesTeaser`, and neither is identified as this line. A new sentence would be invented.
-- Phone stack was not built in this pass. Stories 2.1 and 2.2 already place the photo before the copy below the `md` breakpoint.
-- Unresolved question: what is the closing line, in English and in Sinhala, and does it come from a message, a CMS field, or a fixed sentence?
-- Closed 2026-12-12: the line is `metadata.servicesDescription` in the active locale. English: "Auction sourcing, shipping, and clearance support from one team." Sinhala: "වෙන්දේසිය, නැව්ගත කිරීම සහ නිදහස් කිරීමේ සහය." Not a CMS field and not a button. Plan status is draft so the next build can continue.
+## Intent
 
+**Problem:** The five service bands have no white closing line under them. On a phone, each band still has to be one column with the photo before the copy.
+
+**Approach:** Under the five services, show one white band whose only text is the existing services description in the active locale. Do not add a service, a button, or a CMS field. Leave the phone order as it is where the photo is already first and the columns only split at the wide breakpoint.
+
+</frozen-after-approval>
+
+## Implementation Notes
+
+Oneshot: one band, under 100 lines. `ServicesPage` already renders the lead band, two tiles, a reversed wide band, and a final wide band. The reverse swap is `md:order-*`, so below `md` the photo stays first in the document and each band is one column. `metadata.servicesDescription` is already the English and Sinhala line. The published dataset may still have no services page, so the coming-soon path stays without this band.
+
+Added the white band in `src/app/[locale]/services/page.tsx`, after the fifth service, only when the services page is published. It is one `bg-surface` paragraph of `metadata.servicesDescription`, with no heading and no button. Typecheck and eslint passed. `/en/services` and `/si/services` still show "Content coming soon." because no `servicesPage` document is published, so the band is not in the body. The Sinhala meta description is the same sentence. Phone order was left as the bands already written in 2.2: one column below `md`, photo first in the document, reverse only from `md`.
+
+## Plan Change Log
+
+## Review Triage Log
+
+### 2026-12-12 — Review pass
+- The quick review reported no unmet acceptance criteria, broken rules, or bugs.
+
+## Verification
+
+**Commands:**
+- `npm run typecheck` -- expected: exit 0
+- `./node_modules/.bin/eslint src/app/[locale]/services/page.tsx` -- expected: exit 0
+
+**Manual checks (if no CLI):**
+- When the services page is published, a white band under the five services shows one line: the services description in English, and the Sinhala line on `/si/services`.
+- The line is not a sixth service and has no button.
+- At 390px each band is one column and the photo comes before the copy.
