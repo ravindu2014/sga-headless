@@ -42,4 +42,5 @@ A white band under the five services holds one closing line, and on a phone each
 
 - Decision: 2026-12-12 — no person step. hitl stays false.
 - Waits on 2.2 because: the closing line sits under the five bands.
+- Decision: 2026-12-12 — the closing line is the existing services description, in the active locale. English: "Auction sourcing, shipping, and clearance support from one team." Sinhala: "වෙන්දේසිය, නැව්ගත කිරීම සහ නිදහස් කිරීමේ සහය." Source is `metadata.servicesDescription`. It is not a new sentence, not a CMS field, not a button, and not a sixth service. The band is white and sits under the five services.
 - Waits on 1.6 because: the page sits in the shared frame.
