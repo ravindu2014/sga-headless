@@ -1,0 +1,38 @@
+# Stories — epic-catalogue (build order)
+# next_id = 4
+
+[[entry]]
+id = 1
+type = "story"
+title = "The catalogue lists vehicles in the new frame"
+description = "The catalogue shows the interior hero and a grid of the home epic's cards, each with a photo, an uppercase title, and Explore. It starts after the chrome sweep for the frame and after the home card. This is the tracer for the page."
+verify = "The catalogue shows the hero and one card per published vehicle. Explore opens that vehicle. A Latin title is uppercase. A Sinhala title is not."
+covers = ["R1", "R2", "R3"]
+after = ["1.6", "3.3"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The existing filters wear the new frame"
+description = "The filters the catalogue already has are restyled in the new frame. No new filter is added. This was the least certain piece of the catalogue."
+verify = "Each filter the catalogue has today still changes the list, and no make, model, price, year, body, or colour filter has been added beyond those already there."
+covers = ["R3"]
+after = [1, "1.6", "3.3"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "An empty catalogue keeps its empty state"
+description = "When no vehicle matches, the current empty state shows inside the new frame."
+verify = "A filter combination with no matches shows the current empty state and does not show a broken card."
+covers = ["R3"]
+after = [2]
+hitl = false
+refine = true
+risk = "low"

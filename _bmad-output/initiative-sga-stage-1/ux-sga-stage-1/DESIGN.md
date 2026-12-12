@@ -3,7 +3,7 @@ name: Serendib Global Auto
 description: Visual identity for Stage 1 — flat, premium automotive import brand; square media containers; logo asset only may read 3D.
 status: final
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-12"
 sources:
   - ../prd-sga-stage-1/prd-sga-stage-1.md
   - ../brief-sga-stage-1/brief-sga-stage-1.md
@@ -120,7 +120,10 @@ components:
   site-header:
     height: 4rem
     background: '{colors.surface}'
+    color: '{colors.on-surface}'
     borderBottom: '1px solid {colors.border}'
+    activeColor: '{colors.primary}'
+    shadow: none
   vehicle-card:
     background: '{colors.surface}'
     border: '1px solid {colors.border}'
@@ -134,6 +137,7 @@ components:
     radius: '{rounded.container}'
     border: '1px solid {colors.border}'
     background: '{colors.surface}'
+    imageRatio: '3/2'
   gallery-image:
     radius: '{rounded.container}'
   badge-available:
@@ -189,7 +193,7 @@ Posture: **confident dealer**; **clarity over decoration**; photography carries 
 - **Title** — vehicle card titles, FAQ questions.
 - **Body / body-sm** — descriptions, specs lists, footer.
 - **Price** — vehicle price or “Price on request” line; POA uses `{colors.price-muted}` weight via body-sm + label styling in implementation.
-- Avoid all-caps except short labels (e.g. “NEW”, “FEATURED” badge).
+- Latin headlines on the interior hero are uppercase with wide letter-spacing. Sinhala headlines are the same size and are not uppercased. Nav links are not uppercased. Elsewhere, avoid all-caps except short labels (e.g. “NEW”, “FEATURED” badge).
 
 ## Layout & Spacing
 
@@ -198,12 +202,13 @@ Posture: **confident dealer**; **clarity over decoration**; photography carries 
 - **Section vertical rhythm** — `{spacing.section-y}` between major home sections.
 - **Catalogue** — responsive grid: 1 col (`<640px`), 2 col (`md`), 3 col (`lg`); **gap** `{spacing.catalogue-gap}`; grid `background` matches `{colors.background}`; partial last rows leave trailing space white.
 - **Vehicle detail** — gallery full-width on mobile; specs + enquiry in a single column below; desktop two-column (gallery left, sticky summary card right on `lg+`).
+- **Interior hero** — Services, About, FAQ, Contact, and the catalogue open under the white header with a full-bleed band: a breadcrumb and a display title (`{typography.display}` / `{typography.display-mobile}`). A Latin title is uppercase with wide letter-spacing. A Sinhala title is the same size and is not uppercased. A published image fills the band. With no image, the title shows and there is no empty frame and no “Hero image” label. Home does not use this band. A vehicle page uses its gallery, not this band.
 
 ## Elevation & Depth
 
 - **No elevation language** in Stage 1: zero box-shadow on cards, headers, and dropdowns.
 - **Hover** — border darkens (`{components.vehicle-card.hoverBorder}`) or text underline only; no lift, scale, or shadow.
-- **Header** — sticky optional; **border-bottom only** on `{colors.border}`.
+- **Header** — sticky on every page; **white** (`{colors.surface}`); **border-bottom only** on `{colors.border}`. It does not turn transparent, pick up a shadow, or change color on scroll.
 - **Modals** — flat panel, square corners, dim overlay flat `rgba(15, 23, 42, 0.5)` without blur gimmicks.
 
 ## Shapes
@@ -215,9 +220,19 @@ Posture: **confident dealer**; **clarity over decoration**; photography carries 
 
 ## Components
 
+### Interior hero
+
+Services, About, FAQ, Contact, and the catalogue use one full-bleed band under the white header. It holds a breadcrumb and the title. A published image fills the band. FAQ, About, and Services have no image field, and a page whose image is not published shows the title without an empty frame. These pages have no hero buttons. Home is the panel from the home epic, not this band. A vehicle page uses its gallery, not this band.
+
 ### Site header
 
-Logo left; nav center/right (collapses to **hamburger + drawer** on `<lg`). **Language switch** (`{components.lang-switch}`) always visible in header. CTA button **Contact** or **Browse** as `{components.button-secondary}`.
+One header on every page, including Home. Background `{components.site-header.background}`, text `{components.site-header.color}`, height `{components.site-header.height}`, bottom border only. No filled navy or black band, no shadow (`{components.site-header.shadow}`).
+
+One row: logo left (max height 40px); on `lg` and wider the six existing links sit in that same row; the language switch stays at the right on every width. The active link uses `{components.site-header.activeColor}` and a 2px bottom border in that color. Inactive links use `{colors.on-surface}`.
+
+Below `lg` the links leave the row. A menu button, at least 44px, opens a white panel under the bar with the same six links. The active item uses a navy left border. The panel closes when a link is chosen. The language switch stays visible while the panel is open.
+
+No page gets its own header. Home does not paint a second logo, a second set of links, or a second language switch in the page. Photographs and any dark page field start below this bar. The header does not add a phone control, a shop button, or an account control.
 
 ### Vehicle card
 
@@ -237,7 +252,7 @@ Accordion pattern: question `{typography.title}`; answer `{typography.body}`; di
 
 ### Footer
 
-**Flat light footer only** — white background, top border, navy text; **no** full-width navy gradient band in Stage 1. Columns: nav repeat, contact.
+**Flat dark footer on every page** — background `{colors.primary}`, text `{colors.on-primary}`, no gradient and no shadow. It holds a short blurb, links to the existing pages, the contact column, the social links the site already has, a disclaimer, and the copyright. No Dubai showrooms, no exotic brand list, and no invented address.
 
 ### Empty states
 
@@ -251,6 +266,7 @@ Neutral illustration optional; headline + one sentence + primary CTA to Contact 
 | Use crimson for one primary action per viewport section | Paint entire sections red or blue |
 | Micro-radius (`{rounded.container}`) on cards and media | Large corner radius (8px+) on vehicle tiles; sharp 0px clip on photos |
 | Keep Sinhala and English typography equally readable | Shrink Sinhala below 16px body |
-| Show logo crisply on white/near-white header | Apply CSS filters to the logo |
+| Show logo crisply on the white header | Apply CSS filters to the logo, or put the links on a navy or black band |
+| Use one flat dark footer (`{colors.primary}` fill, `{colors.on-primary}` text) | A light footer, a footer gradient, or a second footer |
 | Use honest microcopy for WhatsApp handoff | Imply “message saved” or CRM capture |
 | Indicate unavailable content with subtle “English” fallback chip when Sinhala CMS field empty | Show broken squares or empty blocks |

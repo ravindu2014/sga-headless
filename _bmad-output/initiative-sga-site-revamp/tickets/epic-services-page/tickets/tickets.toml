@@ -1,0 +1,38 @@
+# Stories — epic-services-page (build order)
+# next_id = 4
+
+[[entry]]
+id = 1
+type = "story"
+title = "The first service shows as a wide photo band"
+description = "A service item can hold an image and an icon. The services page shows the first service as a wide band, copy on one side and the photo on the other. It starts after the chrome sweep, which supplies the shared frame. This is the tracer through Studio and the page."
+verify = "Studio shows image and icon on a service item. On the services page the first service's title and body sit beside its photo when an image is set, and the band has no empty frame when it is not."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The other four services fill the remaining bands"
+description = "The next two services are side-by-side photo tiles with a circular icon, a title, and the body. The last two are wide bands, the second reversed. This was the least certain mapping of five services onto that composition."
+verify = "All five services appear, in that order, in English and in Sinhala. No sixth service is invented."
+covers = ["R2", "R3"]
+after = [1, "1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "The services page closes on a white line and stacks on a phone"
+description = "A white band under the services holds one closing line. On a phone each band stacks with the photo before the copy."
+verify = "Under the five services, a white band shows one closing line. At 390px each band is one column and the photo is first."
+covers = ["R2", "R3"]
+after = [2, "1.6"]
+hitl = false
+refine = true
+risk = "low"

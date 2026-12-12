@@ -1,0 +1,62 @@
+# Stories — epic-home (build order)
+# next_id = 6
+
+[[entry]]
+id = 1
+type = "story"
+title = "Home opens on the rounded panel"
+description = "Home opens below the shared white header as a rounded panel on a dark field. The panel has a small eyebrow, a large sentence-case headline, one short line, a photograph on the right, and one action that opens the catalogue. It does not repeat the logo, the links, or the language switch. It starts after the chrome sweep. This is the tracer for the page."
+verify = "Home, in English and in Sinhala, shows that panel under the shared white header. The catalogue action opens the catalogue. The headline is not uppercase in English, and a Sinhala headline is not uppercased. The panel has no second logo, link row, or language switch. The WhatsApp button floats at the right edge, outside the panel. No sticky button is on the left. No account control and no shop checkout appear."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The dark strip searches by make"
+description = "The dark strip at the bottom of the panel offers make only, and searching opens the catalogue with that make selected. It does not add model, year, price, new-or-used, or buy-or-rent. This was the least certain piece of Home."
+verify = "Choosing a make and searching opens the catalogue with that make selected. An empty search opens the catalogue unfiltered. The strip has no model, year, price, new-or-used, or buy-or-rent control."
+covers = ["R3"]
+after = [1, "1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Featured vehicles use the new card"
+description = "Each featured vehicle is a card with the photo, the title, and one Explore action. This card is the one the catalogue and the vehicle page use."
+verify = "Home lists the featured vehicles as these cards. Explore opens that vehicle. A vehicle with no photo does not show a broken frame."
+covers = ["R3"]
+after = [2, "1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Four tiles open Vehicles, Services, About, and Contact"
+description = "Under the featured vehicles, four tiles go to Vehicles, Services, About, and Contact. There is no testimonial row and no brand wall."
+verify = "Home shows four tiles and each opens the named page. No testimonial and no brand wall are on the page."
+covers = ["R3"]
+after = [3, "1.6"]
+hitl = false
+refine = true
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Refactor sweep"
+description = "Cleanup only, after the other home stories. It removes leftover blocks from the old home hero and featured strip. It adds no new section."
+verify = "Home shows one panel, one make strip, one featured group, and four tiles, with the WhatsApp button outside the panel and no second copy of the old hero."
+covers = ["R3"]
+after = [1, 2, 3, 4]
+hitl = false
+refine = true
+risk = "low"

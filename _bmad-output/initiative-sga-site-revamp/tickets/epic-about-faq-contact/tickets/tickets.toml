@@ -1,0 +1,38 @@
+# Stories — epic-about-faq-contact (build order)
+# next_id = 4
+
+[[entry]]
+id = 1
+type = "story"
+title = "About shows the hero and its prose"
+description = "About uses the interior hero and keeps its prose under it. It starts after the chrome sweep, which supplies the interior hero. This is the tracer for these three pages."
+verify = "About, in English and in Sinhala, shows the hero and the prose. A Sinhala title is not uppercased. An unpublished About still shows its coming-soon line inside the frame, with no empty image."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Contact shows the hero and the three channels"
+description = "Contact uses the interior hero and keeps phone, WhatsApp, and email. It adds no showroom, map, or stored form. It starts after the chrome sweep, which supplies the interior hero. This was the least certain of these three pages."
+verify = "Contact shows the hero. When the site settings are published, phone, WhatsApp, and email are there and WhatsApp hands off. No map and no stored form are on the page."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "FAQ shows the hero and the accordion"
+description = "FAQ uses the interior hero and keeps the accordion. A question opens and closes. It starts after the chrome sweep, which supplies the interior hero."
+verify = "FAQ shows the hero and the questions. Opening a question shows its answer, and closing it hides the answer."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "low"
