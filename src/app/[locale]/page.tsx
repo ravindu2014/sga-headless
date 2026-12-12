@@ -40,6 +40,7 @@ export default async function HomePage({ params }: Props) {
   const contentLocale = locale as Locale;
   const t = await getTranslations({ locale, namespace: "home" });
   const cta = await getTranslations({ locale, namespace: "cta" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
   const vehiclesCopy = await getTranslations({ locale, namespace: "vehicles" });
 
   const cms = await getHomePage(contentLocale);
@@ -91,6 +92,27 @@ export default async function HomePage({ params }: Props) {
             </p>
           )}
         </div>
+      </section>
+      <section className="border-t border-border">
+        <ul className="mx-auto grid max-w-content gap-catalogue-gap px-page-gutter-mobile py-section-y sm:grid-cols-2 md:px-page-gutter-desktop lg:grid-cols-4 min-[1264px]:px-page-gutter-wide">
+          {(
+            [
+              ["/vehicles", nav("vehicles")],
+              ["/services", nav("services")],
+              ["/about", nav("about")],
+              ["/contact", nav("contact")],
+            ] as const
+          ).map(([href, label]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="flex min-h-tap items-center justify-center rounded-container border border-border bg-surface px-3 text-body font-semibold text-primary hover:border-border-strong"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );
