@@ -198,7 +198,7 @@ export default async function VehicleDetailPage({ params }: Props) {
             </section>
           ) : null}
           {settings ? (
-            <div className="mt-4 h-fit rounded-container border border-border p-card-padding lg:sticky lg:top-[5.5rem]">
+            <div className="mt-4 h-fit rounded-container border border-border p-card-padding lg:sticky lg:top-header">
               <VehicleEnquiry
                 whatsapp={settings.whatsapp}
                 vehicleTitle={vehicle.title.value}
