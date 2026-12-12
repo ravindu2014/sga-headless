@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: Props) {
         image={page.heroImage}
       />
       {page.body ? (
-        <section className="mx-auto max-w-prose px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop">
+        <section className="mx-auto max-w-prose px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
           <PortableTextBody value={page.body} />
         </section>
       ) : null}
