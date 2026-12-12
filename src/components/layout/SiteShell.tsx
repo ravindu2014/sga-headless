@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { SkipLink } from "./SkipLink";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 type Props = {
   children: ReactNode;
@@ -20,6 +21,9 @@ export async function SiteShell({ children, locale, settings }: Props) {
         {children}
       </div>
       <SiteFooter locale={locale} settings={settings} />
+      {settings?.whatsapp ? (
+        <WhatsAppButton locale={locale} phone={settings.whatsapp} />
+      ) : null}
     </div>
   );
 }
