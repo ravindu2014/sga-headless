@@ -1,5 +1,5 @@
 # Stories — epic-site-chrome (build order)
-# next_id = 7
+# next_id = 8
 
 [[entry]]
 id = 1
@@ -72,3 +72,15 @@ after = [1, 2, 3, 4, 5]
 hitl = false
 refine = true
 risk = "low"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The header overlays the page as a frosted bar"
+description = "The shared header sits on top of the page as a dark frosted bar, with the SGA logo, the six links, and the language switch. Photography and the home dark field run under it. It does not turn white on scroll."
+verify = "Home and Services show a frosted overlay header, not an opaque white slab. Scrolling leaves it frosted. An interior photograph runs under the bar. The SGA logo, the six links, and the language switch stay. There is no Elite phone icon or wordmark."
+covers = ["R1"]
+after = [6]
+hitl = false
+refine = true
+risk = "medium"
