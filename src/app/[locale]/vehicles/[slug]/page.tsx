@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { getSiteSettings, getVehicleBySlug, getVehicleSlugs } from "@/content";
 import { LocaleText } from "@/components/cms/LocaleText";
+import { Link } from "@/i18n/navigation";
 import { AvailabilityBadge } from "@/components/vehicles/AvailabilityBadge";
 import { VehicleEnquiry } from "@/components/vehicles/VehicleEnquiry";
 import { EXPORT_SENTINEL_SLUG } from "@/lib/constants";
@@ -59,7 +60,10 @@ export default async function VehicleDetailPage({ params }: Props) {
   }
 
   const t = await getTranslations({ locale, namespace: "vehicles" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
+  const contact = await getTranslations({ locale, namespace: "contact" });
   const detail = await getTranslations({ locale, namespace: "vehicleDetail" });
+  const latin = contentLocale === "en";
   const priceLabel =
     vehicle.priceLkr != null
       ? formatLkr(vehicle.priceLkr, contentLocale)
@@ -110,7 +114,24 @@ export default async function VehicleDetailPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-content px-page-gutter-mobile py-4 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-      <div className="lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-4">
+      <nav aria-label={nav("breadcrumb")}>
+        <ol className="flex flex-wrap items-center gap-2 text-body-sm text-on-surface-muted">
+          <li>
+            <Link href="/" className="hover:text-primary">
+              {nav("home")}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link href="/vehicles" className="hover:text-primary">
+              {nav("vehicles")}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{vehicle.title.value}</li>
+        </ol>
+      </nav>
+      <div className="mt-4 lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-4">
         {hasPhotos || hasStory ? (
           <div className="space-y-4 lg:col-start-1">
             {hasPhotos ? (
@@ -168,10 +189,25 @@ export default async function VehicleDetailPage({ params }: Props) {
               </span>
             ) : null}
           </div>
-          <h1 className="mt-2 text-headline text-primary">{vehicle.title.value}</h1>
+          <h1 className="mt-2 text-display-mobile text-primary md:text-display">
+            <span className={latin ? "uppercase tracking-wide" : undefined}>
+              {vehicle.title.value}
+            </span>
+          </h1>
           <p className="mt-1 text-body-sm text-on-surface-muted">
             {vehicle.year} · {vehicle.make} · {vehicle.model}
           </p>
+          {settings?.phone ? (
+            <p className="mt-2">
+              <span className="text-label text-on-surface-muted">{contact("phone")}</span>{" "}
+              <a
+                href={`tel:${settings.phone.replace(/\s/g, "")}`}
+                className="text-body-sm font-medium text-on-surface hover:text-primary"
+              >
+                {settings.phone}
+              </a>
+            </p>
+          ) : null}
           {vehicle.priceLkr != null ? (
             <p className="mt-4 text-price text-on-surface">{priceLabel}</p>
           ) : (
