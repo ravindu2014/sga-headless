@@ -174,8 +174,15 @@ export function VehicleCatalog({ vehicles, locale, labels }: Props) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-container border border-border p-card-padding">
+        <div className="mt-8 max-w-prose rounded-container border border-border p-card-padding">
           <p className="text-body text-on-surface-muted">{labels.filterEmpty}</p>
+          <button
+            type="button"
+            className="mt-4 inline-flex min-h-tap items-center justify-center rounded-md border border-border-strong px-3 text-body-sm font-semibold text-primary"
+            onClick={reset}
+          >
+            {labels.clearFilters}
+          </button>
         </div>
       ) : (
         <div className="mt-6 grid items-stretch gap-catalogue-gap bg-background sm:grid-cols-2 lg:grid-cols-4">
