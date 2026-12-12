@@ -1,0 +1,74 @@
+# Stories — epic-site-chrome (build order)
+# next_id = 7
+
+[[entry]]
+id = 1
+type = "story"
+title = "The home page shows the white header"
+description = "Home shows one sticky white header with the SGA logo, the six existing links, and the language switch. The same bar is on one interior page. It stays white while scrolling. There is no navy or black band, no phone control, and no second header. The links are not uppercased. This is the tracer through the frame."
+verify = "On Home, in English and in Sinhala, a phone and a desktop show that white header. Services shows the same white header. The language switch still changes the locale. The logo is the SGA logo. Scrolling does not change the header color."
+covers = ["R1", "R2", "R3"]
+after = []
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The menu opens under the header"
+description = "Below the large breakpoint the menu button opens a white panel under the bar listing the existing pages, and it closes when a link is chosen. The language switch stays visible. On a wide screen the six links sit in the header row. This was the least certain piece of the frame."
+verify = "On a phone the panel opens under the bar, each existing page is listed, and choosing one closes it. The language switch stays visible. On a desktop the six links are in the white header row and the menu button is hidden."
+covers = ["R1"]
+after = [1]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "An interior page shows the full-bleed hero"
+description = "Services, About, FAQ, and Contact can show a full-bleed hero with a breadcrumb and a large title. Latin titles are uppercase with wide letter-spacing. Sinhala titles are not uppercased."
+verify = "Services shows a full-bleed hero, a breadcrumb, and a large title. A Sinhala title is not uppercased. A page with no hero image shows the title without an empty image frame."
+covers = ["R1", "R2"]
+after = [2]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every page shows the dark footer"
+description = "The footer is dark and holds a short blurb, links to the existing pages, the contact column, the social links the site already has, a disclaimer, and the copyright. It does not list Dubai showrooms or exotic brands."
+verify = "Home and Services show the dark footer with those blocks. No Dubai showroom and no exotic brand list appear."
+covers = ["R1", "R3"]
+after = [3]
+hitl = false
+refine = true
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "A WhatsApp button sits on the page"
+description = "A floating WhatsApp button is on the page and opens WhatsApp. It does not store the enquiry."
+verify = "On Home, the button is visible on a phone and on a desktop and its link is a WhatsApp handoff."
+covers = ["R1"]
+after = [4]
+hitl = false
+refine = true
+risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Refactor sweep"
+description = "Cleanup only, after the other chrome stories. It removes leftover layout from the old header, footer, and hero. It adds no new section."
+verify = "After stories 1 to 5, Home and one interior page show one white header, one footer, and one hero, with no navy link band and no second header."
+covers = ["R1"]
+after = [1, 2, 3, 4, 5]
+hitl = false
+refine = true
+risk = "low"

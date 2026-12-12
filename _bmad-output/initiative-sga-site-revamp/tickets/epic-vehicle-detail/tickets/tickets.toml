@@ -1,0 +1,38 @@
+# Stories — epic-vehicle-detail (build order)
+# next_id = 4
+
+[[entry]]
+id = 1
+type = "story"
+title = "A vehicle opens on its gallery and title"
+description = "The page shows a breadcrumb, the gallery, an uppercase title, and the phone. It starts after the chrome sweep, which supplies the shared frame. This is the tracer for the page."
+verify = "A vehicle page shows the breadcrumb, the gallery, the title, and the phone, in English and in Sinhala. A Sinhala title is not uppercased."
+covers = ["R1", "R2", "R3"]
+after = ["1.6"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Similar vehicles show when another exists"
+description = "When another published vehicle exists, a row of the home epic's cards appears. When it does not, the row is absent. This was the least certain piece of the page."
+verify = "With two published vehicles, the other one appears in the row and Explore opens it. With one published vehicle, the row is absent."
+covers = ["R3"]
+after = [1, "3.3"]
+hitl = false
+refine = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Specs, price, and WhatsApp stay honest"
+description = "The page shows the spec grid and feature list already stored, the price or the price-on-request chip, and a WhatsApp enquire action. No finance calculator and no stored form."
+verify = "A vehicle with no price shows the outlined price-on-request chip. Enquire opens WhatsApp and does not submit a stored form. A spec the vehicle does not store is not shown."
+covers = ["R3"]
+after = [2]
+hitl = false
+refine = true
+risk = "medium"

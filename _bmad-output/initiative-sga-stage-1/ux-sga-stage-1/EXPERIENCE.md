@@ -2,7 +2,7 @@
 name: Serendib Global Auto — Experience
 status: final
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-12"
 sources:
   - DESIGN.md
   - ../prd-sga-stage-1/prd-sga-stage-1.md
@@ -32,7 +32,7 @@ Visual identity: `DESIGN.md` (`{colors.primary}`, `{colors.accent}`, typography 
 | FAQ | `/{locale}/faq` | CMS Q&A accordion |
 | Contact | `/{locale}/contact` | Channels + short form → WhatsApp optional |
 
-**Global chrome:** header (nav + lang), footer (nav, contact, no street address).
+**Global chrome:** one white sticky header (logo, the six links, language switch) on every page, including Home; one dark footer (blurb, nav, contact, existing social links, disclaimer, copyright, no street address). The header does not change per page or on scroll.
 
 **Nav order:** Home · Vehicles · Services · About · FAQ · Contact.
 
@@ -53,7 +53,8 @@ Aesthetic posture lives in `DESIGN.md`. Microcopy is **professional, clear, warm
 
 | Pattern | Where | Behavior |
 |---------|-------|----------|
-| Language switch | Header | **Pill toggle** (`{components.lang-switch}`); `en` ↔ `si`; preserves path slug; persists choice when architecture uses cookie/locale storage |
+| Site header | Every page | One white bar (`{components.site-header}`). Logo goes home. Links: Home, Vehicles, Services, About, FAQ, Contact. The current page is `{components.site-header.activeColor}` with a 2px underline. No second header inside a page, including Home. |
+| Language switch | Header, always visible | **Pill toggle** (`{components.lang-switch}`); `en` ↔ `si`; preserves path slug; persists choice when architecture uses cookie/locale storage. Stays visible when the mobile menu is open. |
 | Vehicle card | Home, catalogue | **Micro-radius** (`{rounded.container}`) image + frame; **1.5rem gap** on white field; per-card border; hover = border only, no shadow |
 | Filter bar | Catalogue | Optional chips: make, fuel, transmission, availability—static client filter only |
 | Sort control | Catalogue | e.g. newest / price—if data supports; else omit |
@@ -74,6 +75,8 @@ Aesthetic posture lives in `DESIGN.md`. Microcopy is **professional, clear, warm
 | Form invalid | Enquiry | Inline errors; focus first error |
 | Sold vehicle | Detail | Badge + enquiry still allowed if owner keeps publish (owner policy); default hide from catalogue if status sold |
 | Filter no results | Vehicles | Clear filters CTA |
+| Header, any scroll position | Every page | Stays white and opaque. No transparent, overlay, or scrolled color. |
+| Mobile menu open | Header, below `lg` | White panel under the bar lists the same six links. Choosing a link closes it. The page underneath may scroll. |
 
 ## Interaction Primitives
 
@@ -96,16 +99,16 @@ Aesthetic posture lives in `DESIGN.md`. Microcopy is **professional, clear, warm
 
 | Breakpoint | Behavior |
 |------------|----------|
-| `< md` | Hamburger nav; single-column catalogue; sticky bottom bar on vehicle detail optional (Enquire + WhatsApp) |
-| `md–lg` | 2-col catalogue; full nav may wrap |
-| `≥ lg` | Full horizontal nav; vehicle detail 2-col; footer multi-column |
+| `< lg` | Header shows logo, language switch, and a menu button. The six links open in a white panel under the bar. Below `md`: single-column catalogue; sticky bottom bar on vehicle detail optional (Enquire + WhatsApp). |
+| `md–lg` | 2-col catalogue. The header still uses the menu button until `lg`. |
+| `≥ lg` | The six links sit in the white header row. Menu button hidden. Vehicle detail 2-col; footer multi-column. |
 
 Touch targets ≥ **44×44px**. Test on iOS Safari and Chrome Android for WhatsApp handoff.
 
 ## Inspiration & Anti-patterns
 
 - **Reference (tone, not copy):** modern OEM/dealer sites—large photography, generous whitespace, spec tables.
-- **Reject:** dark-only “luxury” theme (hurts outdoor mobile readability); spinning globe loaders; comparison with fake competitor prices; testimonial carousel unless owner supplies quotes.
+- **Reject:** a dark or navy header band; a transparent header over photography; spinning globe loaders; comparison with fake competitor prices; testimonial carousel unless owner supplies quotes.
 - **Reject:** cluttering home with every service icon—use one Services section + CTA.
 
 ## Internationalization (product-specific)
@@ -152,11 +155,13 @@ After publish, auto-rebuild updates site within documented SLA; owner can trigge
 
 ### Home
 
-1. Hero: headline + sub + primary CTA catalogue + secondary contact  
-2. Featured vehicles (0–6)  
-3. Services summary (5 titles) + link  
-4. Trust band: contact channels (no fake stats)  
-5. Final CTA band
+1. Under the white header, the panel from the home epic: eyebrow, sentence-case headline, one short line, photograph on the right, one catalogue action. No second header.
+2. Make search, then featured vehicles.
+3. Four tiles to Vehicles, Services, About, and Contact. No testimonial row and no brand wall.
+
+### Vehicles
+
+The catalogue uses the same full-bleed interior hero as Services, then the filters the site already has and one card per published vehicle.
 
 ### Vehicle detail
 
@@ -164,18 +169,18 @@ Gallery → title → price/POA → availability → spec grid → description �
 
 ### Services
 
-Intro paragraph → five service sections (anchor nav optional on desktop)
+Full-bleed hero (breadcrumb and title; no empty image frame), then the five service bands.
 
 ### FAQ
 
-Accordion list; link to Contact for unanswered questions
+Full-bleed hero with the title and no image frame, then the accordion list; link to Contact for unanswered questions.
 
 ### Contact
 
-Phone, email, WhatsApp cards + minimal form mirroring enquiry rules
+Full-bleed hero. A published image fills the band; otherwise the title only. Then phone, email, and WhatsApp. No stored form.
 
 ## Open items (non-blocking)
 
-- Sticky mobile enquiry bar yes/no during build (recommended yes).
-- Footer **light flat only** per `DESIGN.md` (revised).
+- Decision 2026-12-12: no sticky mobile enquiry bar. The floating WhatsApp button is the only sticky control. The vehicle page keeps its enquire action in the page.
 - Privacy policy page—add when owner provides text (not in Stage 1 FR set unless requested).
+- Decision 2026-12-12: the footer is the flat dark band. The header is the one white bar. Services, About, FAQ, and Contact open with the full-bleed hero. Home stays the panel.

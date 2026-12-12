@@ -1,0 +1,49 @@
+# Build order — Serendib Global Auto site revamp
+# next_id = 7
+
+[[epic]]
+id = 1
+slug = "epic-site-chrome"
+title = "Site chrome"
+description = "Every existing page shows the white header, the menu, the interior hero, the dark footer, and the WhatsApp button."
+covers = ["R1", "R2", "R3"]
+
+[[epic]]
+id = 2
+slug = "epic-services-page"
+title = "Services page"
+description = "The services page shows the five real services in the our-services composition."
+covers = ["R1", "R2", "R4"]
+after = [{ epic = 1, needs = "the shared frame" }]
+
+[[epic]]
+id = 3
+slug = "epic-home"
+title = "Home"
+description = "Home shows the hero, the make search, the featured cards, and the four tiles."
+covers = ["R1", "R2", "R5"]
+after = [{ epic = 1, needs = "the shared frame" }]
+
+[[epic]]
+id = 4
+slug = "epic-catalogue"
+title = "Catalogue"
+description = "The catalogue shows the interior hero, the existing filters restyled, the new cards, and the empty state."
+covers = ["R1", "R2", "R6"]
+after = [{ epic = 1, needs = "the shared frame" }, { epic = 3, needs = "the vehicle card" }]
+
+[[epic]]
+id = 5
+slug = "epic-vehicle-detail"
+title = "Vehicle page"
+description = "A vehicle page shows the gallery, the stored specs, WhatsApp enquire, and similar vehicles when another exists."
+covers = ["R1", "R2", "R7"]
+after = [{ epic = 1, needs = "the shared frame" }, { epic = 3, needs = "the vehicle card" }]
+
+[[epic]]
+id = 6
+slug = "epic-about-faq-contact"
+title = "About, FAQ, and Contact"
+description = "About, FAQ, and Contact each show the interior hero and keep their current content."
+covers = ["R1", "R2", "R8"]
+after = [{ epic = 1, needs = "the shared frame" }]
