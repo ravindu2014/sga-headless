@@ -34,6 +34,7 @@ export type MarketingPageDto = {
   body?: LocalizedValue<PortableTextValue>;
   heroImage?: ImageDto;
   enquiryIntro?: LocalizedValue<string>;
+  eyebrow?: LocalizedValue<string>;
 };
 
 export type ServiceItemDto = {

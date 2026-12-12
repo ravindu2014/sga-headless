@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
@@ -7,7 +8,7 @@ import {
   getHomePage,
   type MarketingPageDto,
 } from "@/content";
-import { MarketingHero } from "@/components/cms/MarketingHero";
+import { LocaleText } from "@/components/cms/LocaleText";
 import { PortableTextBody } from "@/components/cms/PortableTextBody";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { routing, localeStaticParams, type Locale } from "@/i18n/routing";
@@ -49,10 +50,10 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <main>
-      <MarketingHero
+      <HomePanel
         page={page}
-        primaryCta={{ href: "/vehicles", label: cta("browseVehicles") }}
-        secondaryCta={{ href: "/contact", label: cta("contactUs") }}
+        latin={contentLocale === "en"}
+        catalogueLabel={cta("browseVehicles")}
       />
       {page.body ? (
         <section className="mx-auto max-w-prose px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop">
@@ -83,5 +84,61 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
     </main>
+  );
+}
+
+function HomePanel({
+  page,
+  latin,
+  catalogueLabel,
+}: {
+  page: MarketingPageDto;
+  latin: boolean;
+  catalogueLabel: string;
+}) {
+  const hasPhoto = Boolean(page.heroImage?.url);
+  return (
+    <section className="bg-on-background">
+      <div className="mx-auto max-w-content px-page-gutter-mobile py-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+        <div
+          className={`grid items-center gap-catalogue-gap overflow-hidden rounded-2xl bg-primary p-6 text-on-primary${hasPhoto ? " md:grid-cols-2" : ""}`}
+        >
+          {page.heroImage?.url ? (
+            <div className="relative aspect-[16/10] overflow-hidden rounded-container md:order-2">
+              <Image
+                src={page.heroImage.url}
+                alt={page.heroImage.alt ?? page.heroHeadline.value}
+                fill
+                priority
+                className="object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            </div>
+          ) : null}
+          <div className="md:order-1">
+            {page.eyebrow ? (
+              <p className={latin ? "text-label uppercase tracking-wide" : "text-label"}>
+                {page.eyebrow.value}
+              </p>
+            ) : null}
+            <h1 className="mt-2 text-display-mobile md:text-display">
+              {page.heroHeadline.value}
+            </h1>
+            {page.heroSubheadline ? (
+              <LocaleText
+                value={page.heroSubheadline}
+                className="mt-2 max-w-prose text-body"
+              />
+            ) : null}
+            <Link
+              href="/vehicles"
+              className="mt-4 inline-flex min-h-tap items-center justify-center rounded-md bg-accent px-3 text-body-sm font-semibold text-on-accent hover:bg-accent-hover"
+            >
+              {catalogueLabel}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

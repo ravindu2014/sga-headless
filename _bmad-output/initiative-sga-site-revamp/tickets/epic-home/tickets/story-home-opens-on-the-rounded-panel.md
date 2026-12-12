@@ -49,3 +49,4 @@ Home opens under the shared white header as a rounded panel on a dark field. Thi
 - Decision: 2026-12-12 — no person step. hitl stays false.
 - Assumption: 2026-12-12 — on a phone the panel is one column and the photograph comes first. The supplied panel is the wide layout.
 - Waits on 1.6 because: Home sits in the shared frame and must not draw a second header.
+- Decision: 2026-12-12 — the eyebrow is an optional localized field on the home document, not a message and not the REVEX line. When it is empty, the panel omits it. English may be uppercase. Sinhala is not forced into uppercase. The headline, the short line, and the photograph stay the home fields that already exist. The catalogue action stays the existing catalogue label. The make strip is not this story.
