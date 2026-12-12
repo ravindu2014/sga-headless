@@ -16,27 +16,27 @@ risk: medium
 
 ## Description
 
-Home opens under the shared white header as the supplied panel: a hero with the photograph on the right, and a dark make search, on a dark field. Featured vehicles and the four tiles stay below it. The actions stay the ones the site already has.
+Home opens under the shared white header as the supplied panel: a hero with the photograph on the right, and a dark make-and-model search, on a dark field. Featured vehicles and the four tiles stay below it. The actions stay the ones the site already has.
 
 ## Outcome
 
-A visitor lands on that panel, can search by make, and can open a featured vehicle or one of the four pages, with WhatsApp still floating beside the panel.
+A visitor lands on that panel, can search by make and model, and can open a featured vehicle or one of the four pages, with WhatsApp still floating beside the panel.
 
 ## Requirements
 
 1. **R1 (parent R1):** Home shows the one sticky white header from the shared frame, keeps the shared footer and the floating WhatsApp button, and does not add a second header.
 2. **R2 (parent R2):** The home hero headline is large and bold in sentence case, as in the panel. A Sinhala headline is not forced into uppercase. The small eyebrow may be uppercase.
-3. **R3 (parent R5):** Below that header, Home opens as a rounded panel on a dark field: a small eyebrow, a large headline, one short line, a photograph on the right, and one action that opens the catalogue. A dark search strip offers make only. Featured cards and the four tiles stay below the panel. The panel does not repeat the logo, the links, or the language switch.
+3. **R3 (parent R5):** Below that header, Home opens as a rounded panel on a dark field: a small eyebrow, a large headline, one short line, a photograph on the right, and one action that opens the catalogue. A dark search band under that panel offers make and model. Featured cards and the four tiles stay below. The panel does not repeat the logo, the links, or the language switch.
 
 ## Constraints
 
 1. **C1 (parent C3):** No testimonial row, media centre, or brand wall.
-2. **C2 (panel):** The panel adds no account, shop checkout, new-or-used switch, buy-or-rent switch, model, year, or price control. The catalogue action stays in the hero, not in the header. The search strip offers only make.
+2. **C2 (panel):** The panel adds no account, shop checkout, new-or-used switch, buy-or-rent switch, year, or price control. The catalogue action stays in the hero, not in the header. The search band offers make and model only.
 
 ## Done when
 
 1. Home shows the panel, the make search, the featured cards, and the four tiles, in English and in Sinhala.
-2. The catalogue action and an empty make search open the catalogue. A chosen make opens the catalogue with that make selected. Explore opens that vehicle.
+2. The catalogue action and an empty search open the catalogue. A chosen make, or a make and a model, open the catalogue with those selected. Explore opens that vehicle.
 3. The WhatsApp button floats at the right edge, outside the panel, and still hands off. No second sticky button appears on the left.
 4. The new card is the one the catalogue and the vehicle page will use.
 5. Home is on the deployed site.
@@ -65,3 +65,5 @@ A visitor lands on that panel, can search by make, and can open a featured vehic
 - Decision: 2026-12-12 — none of the five stories needs a person.
 - Decision: 2026-12-12 — the shared card matches the vehicle card in DESIGN.md, including stored spec chips and the availability badge, and the card itself opens the vehicle.
 - Assumption: 2026-12-12 — on a phone the home panel is one column and the photograph comes first.
+- Decision: 2026-12-12 — the home search band offers Make and Model. Year and price stay off that band. This replaces the make-only strip from story 3.2.
+- Decision: 2026-12-12 — the left-side slogan is “Explore Our Handpicked Collection of Imported Cars”. English is sentence case. Sinhala is not forced uppercase; omit the line until Sinhala words are stored.

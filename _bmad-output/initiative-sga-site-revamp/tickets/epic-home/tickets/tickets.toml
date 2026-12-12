@@ -1,5 +1,5 @@
 # Stories — epic-home (build order)
-# next_id = 6
+# next_id = 7
 
 [[entry]]
 id = 1
@@ -60,3 +60,15 @@ after = [1, 2, 3, 4]
 hitl = false
 refine = true
 risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "The dark strip searches by make and model"
+description = "The home search sits in its own dark band under the rounded panel: the English slogan Explore Our Handpicked Collection of Imported Cars, Make, Model, and Search, in SGA colour and type. It does not add year, price, new-or-used, or buy-or-rent."
+verify = "Home shows a dark band under the panel with the English slogan Explore Our Handpicked Collection of Imported Cars, Make, Model, and Search. Searching with a make, or a make and a model, opens the catalogue with those selected. Searching with neither opens the catalogue unfiltered. The dropdowns are dark on that band. Search is crimson. Sinhala does not uppercase the slogan, and omits it until Sinhala words are stored."
+covers = ["R3"]
+after = [5]
+hitl = false
+refine = true
+risk = "medium"
