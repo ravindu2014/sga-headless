@@ -63,32 +63,35 @@ export default async function ServicesPage({ params }: Props) {
       {page.services[0] ? <ServiceLeadBand service={page.services[0]} /> : null}
       {page.services.length > 1 ? (
         <section className="border-t border-border">
-          <div className="mx-auto grid max-w-content gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-3 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-            {page.services.slice(1).map((service) => (
-              <article
-                key={service.key}
-                className="rounded-container border border-border bg-surface p-card-padding"
-              >
-                <h2 className="text-title text-primary">{service.title.value}</h2>
-                <LocaleText
-                  value={service.body}
-                  className="mt-2 text-body text-on-surface"
-                />
-              </article>
+          <div className="mx-auto grid max-w-content gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-2 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+            {page.services.slice(1, 3).map((service) => (
+              <ServiceTile key={service.key} service={service} />
             ))}
           </div>
         </section>
       ) : null}
+      {page.services[3] ? (
+        <ServiceLeadBand service={page.services[3]} reversed />
+      ) : null}
+      {page.services[4] ? <ServiceLeadBand service={page.services[4]} /> : null}
     </main>
   );
 }
 
-function ServiceLeadBand({ service }: { service: ServiceItemDto }) {
+function ServiceLeadBand({
+  service,
+  reversed = false,
+}: {
+  service: ServiceItemDto;
+  reversed?: boolean;
+}) {
+  const photo = reversed ? "md:order-2" : undefined;
+  const copy = reversed ? "md:order-1" : undefined;
   return (
     <section className="border-t border-border">
       <div className="mx-auto grid max-w-content items-center gap-catalogue-gap px-page-gutter-mobile py-section-y md:grid-cols-2 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
         {service.image?.url ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-container">
+          <div className={`relative aspect-[16/10] overflow-hidden rounded-container ${photo ?? ""}`}>
             <Image
               src={service.image.url}
               alt={service.image.alt ?? service.title.value}
@@ -98,7 +101,7 @@ function ServiceLeadBand({ service }: { service: ServiceItemDto }) {
             />
           </div>
         ) : null}
-        <div>
+        <div className={copy}>
           <h2 className="text-title text-primary">{service.title.value}</h2>
           <LocaleText
             value={service.body}
@@ -107,5 +110,37 @@ function ServiceLeadBand({ service }: { service: ServiceItemDto }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function ServiceTile({ service }: { service: ServiceItemDto }) {
+  return (
+    <article>
+      {service.image?.url ? (
+        <div className="relative aspect-[16/10] overflow-hidden rounded-container">
+          <Image
+            src={service.image.url}
+            alt={service.image.alt ?? service.title.value}
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+        </div>
+      ) : null}
+      {service.icon?.url ? (
+        <Image
+          src={service.icon.url}
+          alt={service.icon.alt ?? ""}
+          width={48}
+          height={48}
+          className="mt-4 h-12 w-12 rounded-full object-cover"
+        />
+      ) : null}
+      <h2 className="mt-3 text-title text-primary">{service.title.value}</h2>
+      <LocaleText
+        value={service.body}
+        className="mt-2 text-body text-on-surface"
+      />
+    </article>
   );
 }
