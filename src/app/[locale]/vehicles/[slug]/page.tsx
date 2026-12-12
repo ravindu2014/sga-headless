@@ -3,7 +3,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
-import { getSiteSettings, getVehicleBySlug, getVehicleSlugs } from "@/content";
+import {
+  getSiteSettings,
+  getVehicleBySlug,
+  getVehicleSlugs,
+  getVehicles,
+} from "@/content";
+import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { LocaleText } from "@/components/cms/LocaleText";
 import { Link } from "@/i18n/navigation";
 import { AvailabilityBadge } from "@/components/vehicles/AvailabilityBadge";
@@ -50,14 +56,17 @@ export default async function VehicleDetailPage({ params }: Props) {
   setRequestLocale(locale);
   const contentLocale = locale as Locale;
 
-  const [vehicle, settings] = await Promise.all([
+  const [vehicle, settings, stock] = await Promise.all([
     getVehicleBySlug(contentLocale, slug),
     getSiteSettings(contentLocale),
+    getVehicles(contentLocale),
   ]);
 
   if (!vehicle) {
     notFound();
   }
+
+  const similar = stock.filter((item) => item.slug !== vehicle.slug);
 
   const t = await getTranslations({ locale, namespace: "vehicles" });
   const nav = await getTranslations({ locale, namespace: "nav" });
@@ -248,6 +257,15 @@ export default async function VehicleDetailPage({ params }: Props) {
           <div className="mt-4 border-t border-border pt-4 lg:hidden">{renderStory()}</div>
         ) : null}
       </div>
+      {similar.length ? (
+        <section className="mt-8 border-t border-border pt-4">
+          <div className="grid items-stretch gap-catalogue-gap bg-background sm:grid-cols-2 lg:grid-cols-4">
+            {similar.map((item) => (
+              <VehicleCard key={item.slug} vehicle={item} locale={contentLocale} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }
