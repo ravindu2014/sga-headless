@@ -76,7 +76,9 @@ export function VehicleSummaryCard({
             </span>
           </div>
           <Heading className="text-body font-semibold leading-snug text-on-surface">
-            {vehicle.title.value}
+            <span className={locale === "en" ? "uppercase tracking-wide" : undefined}>
+              {vehicle.title.value}
+            </span>
           </Heading>
           <p className="mt-1 text-body-sm text-on-surface-muted">
             {[String(vehicle.year), vehicle.make, vehicle.model]

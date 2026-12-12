@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getVehicles } from "@/content";
+import { InteriorHero } from "@/components/cms/InteriorHero";
 import {
   VehicleCatalog,
   type VehicleCatalogLabels,
@@ -59,24 +60,28 @@ export default async function VehiclesPage({ params }: Props) {
   };
 
   return (
-    <main className="mx-auto max-w-content px-page-gutter-mobile py-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
-      <h1 className="text-headline text-primary">{t("title")}</h1>
+    <main>
+      <InteriorHero locale={contentLocale} title={t("title")} />
       {vehicles.length ? (
-        <VehicleCatalog
-          vehicles={vehicles}
-          locale={contentLocale}
-          labels={labels}
-        />
+        <section className="mx-auto max-w-content px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+          <VehicleCatalog
+            vehicles={vehicles}
+            locale={contentLocale}
+            labels={labels}
+          />
+        </section>
       ) : (
-        <div className="mt-8 max-w-prose rounded-container border border-border p-card-padding">
-          <h2 className="text-title text-primary">{t("emptyTitle")}</h2>
-          <p className="mt-2 text-body text-on-surface-muted">{t("emptyBody")}</p>
-          <Link
-            href="/contact"
-            className="mt-4 inline-flex min-h-tap items-center justify-center rounded-md bg-accent px-3 font-semibold text-body-sm text-on-accent"
-          >
-            {cta("contactUs")}
-          </Link>
+        <div className="mx-auto max-w-content px-page-gutter-mobile pb-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+          <div className="mt-8 max-w-prose rounded-container border border-border p-card-padding">
+            <h2 className="text-title text-primary">{t("emptyTitle")}</h2>
+            <p className="mt-2 text-body text-on-surface-muted">{t("emptyBody")}</p>
+            <Link
+              href="/contact"
+              className="mt-4 inline-flex min-h-tap items-center justify-center rounded-md bg-accent px-3 font-semibold text-body-sm text-on-accent"
+            >
+              {cta("contactUs")}
+            </Link>
+          </div>
         </div>
       )}
     </main>
