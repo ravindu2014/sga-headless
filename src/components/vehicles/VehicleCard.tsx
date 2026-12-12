@@ -21,10 +21,7 @@ export async function VehicleCard({ vehicle, locale }: Props) {
         available: t("available"),
         sold: t("sold"),
         unavailable: t("unavailable"),
-        viewDetails: t("viewDetails"),
-        factYear: t("factYear"),
-        factMileage: t("factMileage"),
-        factTransmission: t("factTransmission"),
+        explore: t("explore"),
       }}
     />
   );

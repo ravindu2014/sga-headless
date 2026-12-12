@@ -55,10 +55,7 @@ export default async function VehiclesPage({ params }: Props) {
     budgetPoa: t("budgetPoa"),
     filterEmpty: t("filterEmpty"),
     clearFilters: t("clearFilters"),
-    viewDetails: t("viewDetails"),
-    factYear: t("factYear"),
-    factMileage: t("factMileage"),
-    factTransmission: t("factTransmission"),
+    explore: t("explore"),
   };
 
   return (
