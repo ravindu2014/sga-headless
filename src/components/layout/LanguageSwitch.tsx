@@ -13,7 +13,7 @@ export function LanguageSwitch() {
 
   return (
     <div
-      className="inline-flex rounded-full bg-lang-track p-1 text-body-sm"
+      className="inline-flex rounded-full border border-on-primary/30 bg-on-background/40 p-1 text-body-sm"
       role="group"
       aria-label={t("switch")}
     >
@@ -27,7 +27,7 @@ export function LanguageSwitch() {
             className={`flex h-8 min-w-[2.75rem] items-center justify-center rounded-full px-3 text-center font-medium transition-colors ${
               active
                 ? "bg-surface text-primary"
-                : "text-on-surface hover:text-primary"
+                : "text-on-primary/80 hover:text-on-primary"
             }`}
             aria-current={active ? "true" : undefined}
           >

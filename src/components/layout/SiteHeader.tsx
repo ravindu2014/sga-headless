@@ -24,8 +24,8 @@ function DesktopNav() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "flex h-header items-center gap-2 border-b-2 border-primary px-3 text-body-sm font-semibold text-primary"
-                    : "flex h-header items-center gap-2 border-b-2 border-transparent px-3 text-body-sm font-medium text-on-surface hover:text-primary"
+                    ? "flex h-header items-center gap-2 border-b-2 border-on-primary px-3 text-body-sm font-semibold text-on-primary"
+                    : "flex h-header items-center gap-2 border-b-2 border-transparent px-3 text-body-sm font-medium text-on-primary/80 hover:text-on-primary"
                 }
               >
                 <NavIcon name={item.key} />
@@ -43,8 +43,8 @@ export function SiteHeader() {
   const t = useTranslations("common");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-surface shadow-none">
-      <div className="mx-auto flex h-header max-w-content items-center gap-4 px-page-gutter-mobile md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+    <header className="fixed left-0 right-0 top-0 z-50 bg-on-background/30 shadow-none backdrop-blur-sm">
+      <div className="relative mx-auto flex h-header max-w-content items-center gap-4 px-page-gutter-mobile md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
         <Link href="/" className="shrink-0">
           <Image
             src="/brand/sga_small_logo.jpg"

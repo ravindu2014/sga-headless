@@ -149,7 +149,7 @@ function HomePanel({
   const hasPhoto = Boolean(page.heroImage?.url);
   return (
     <section className="bg-on-background">
-      <div className="mx-auto max-w-content px-page-gutter-mobile py-section-y md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+      <div className="mx-auto max-w-content px-page-gutter-mobile pb-section-y pt-header md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
         <div className="overflow-hidden rounded-2xl bg-primary p-6 text-on-primary">
           <div
             className={`grid items-center gap-catalogue-gap${hasPhoto ? " md:grid-cols-2" : ""}`}

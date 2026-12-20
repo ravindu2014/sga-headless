@@ -15,7 +15,7 @@ export function MobileNav() {
     <div className="lg:hidden">
       <button
         type="button"
-        className="min-h-tap min-w-tap rounded-md border border-border px-3 text-label font-medium text-on-surface"
+        className="min-h-tap min-w-tap rounded-md border border-on-primary/40 px-3 text-label font-medium text-on-primary"
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}

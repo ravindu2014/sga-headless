@@ -122,7 +122,7 @@ export default async function VehicleDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="mx-auto max-w-content px-page-gutter-mobile py-4 md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
+    <main className="mx-auto max-w-content px-page-gutter-mobile pb-4 pt-header md:px-page-gutter-desktop min-[1264px]:px-page-gutter-wide">
       <nav aria-label={nav("breadcrumb")}>
         <ol className="flex flex-wrap items-center gap-2 text-body-sm text-on-surface-muted">
           <li>
